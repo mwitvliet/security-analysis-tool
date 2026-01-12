@@ -49,3 +49,51 @@ variable "run_on_serverless" {
   type        = bool
   description = "Flag to run SAT initializer/Driver on Serverless"
 }
+
+variable "sat_jobs_num_workers" {
+  type        = int
+  description = "Number of workers"
+}
+
+variable "secrets_scanner_quartz_cron_expression" {
+  type        = string
+  description = "Quartz cron expression for the secrets scanner job schedule"
+  default     = "0 0 8 * * ?"
+  validation {
+    condition     = can(regex("^\\S+\\s+\\S+\\s+\\S+\\s+\\S+\\s+\\S+\\s+\\S+(\\s+\\S+)?$", var.secrets_scanner_quartz_cron_expression))
+    error_message = "Must be a valid Quartz cron expression with 6 or 7 fields. For more details: http://www.quartz-scheduler.org/documentation/quartz-2.3.0/tutorials/crontrigger.html."
+  }
+}
+
+
+variable "driver_quartz_cron_expression" {
+  type        = string
+  description = "Quartz cron expression for the driver job schedule"
+  default     = "0 0 7 ? * Mon,Wed,Fri"
+  validation {
+    condition     = can(regex("^\\S+\\s+\\S+\\s+\\S+\\s+\\S+\\s+\\S+\\s+\\S+(\\s+\\S+)?$", var.driver_quartz_cron_expression))
+    error_message = "Must be a valid Quartz cron expression with 6 or 7 fields. For more details: http://www.quartz-scheduler.org/documentation/quartz-2.3.0/tutorials/crontrigger.html."
+  }
+}
+
+variable "job_timezone_id" {
+  type        = string
+  description = "Time zone ID for job schedules"
+  default     = "America/New_York"
+  validation {
+    condition     = can(regex("^([A-Za-z]+(/[A-Za-z0-9_+\\-]+)+|UTC)$", var.timezone_id))
+    error_message = "Must be a valid IANA time zone ID (e.g. America/New_York, Etc/UTC) or UTC."
+  }
+}
+
+variable "sql_warehouse_auto_stop_mins" {
+  type        = int
+  description = "Time in minutes until an idle SQL warehouse terminates all clusters and stops. This field is optional. The default is 120, set to 0 to disable the auto stop."
+  default     = 120
+}
+
+variable "sql_warehouse_enable_serverless" {
+  type        = int
+  description = "Flag to run SQL Warehouse on Serverless Compute"
+  default     = false
+}
