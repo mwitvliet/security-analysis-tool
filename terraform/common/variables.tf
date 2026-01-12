@@ -53,6 +53,7 @@ variable "run_on_serverless" {
 variable "sat_jobs_num_workers" {
   type        = int
   description = "Number of workers"
+  default     = 5
 }
 
 variable "secrets_scanner_quartz_cron_expression" {
