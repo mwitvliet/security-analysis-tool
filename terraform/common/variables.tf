@@ -66,7 +66,6 @@ variable "secrets_scanner_quartz_cron_expression" {
   }
 }
 
-
 variable "driver_quartz_cron_expression" {
   type        = string
   description = "Quartz cron expression for the driver job schedule"
@@ -79,7 +78,7 @@ variable "driver_quartz_cron_expression" {
 
 variable "job_timezone_id" {
   type        = string
-  description = "Time zone ID for job schedules"
+  description = "Time zone ID for job schedules. The system default is UTC; For more: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones"
   default     = "America/New_York"
   validation {
     condition     = can(regex("^([A-Za-z]+(/[A-Za-z0-9_+\\-]+)+|UTC)$", var.job_timezone_id))
