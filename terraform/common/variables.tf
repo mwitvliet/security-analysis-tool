@@ -94,7 +94,7 @@ variable "sql_warehouse_auto_stop_mins" {
 }
 
 variable "sql_warehouse_enable_serverless" {
-  type        = number
+  type        = bool
   description = "Flag to run SQL Warehouse on Serverless Compute"
   default     = false
 }
