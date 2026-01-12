@@ -51,7 +51,7 @@ variable "run_on_serverless" {
 }
 
 variable "sat_jobs_num_workers" {
-  type        = int
+  type        = number
   description = "Number of workers"
   default     = 5
 }
@@ -88,13 +88,13 @@ variable "job_timezone_id" {
 }
 
 variable "sql_warehouse_auto_stop_mins" {
-  type        = int
+  type        = number
   description = "Time in minutes until an idle SQL warehouse terminates all clusters and stops. This field is optional. The default is 120, set to 0 to disable the auto stop."
   default     = 120
 }
 
 variable "sql_warehouse_enable_serverless" {
-  type        = int
+  type        = number
   description = "Flag to run SQL Warehouse on Serverless Compute"
   default     = false
 }
