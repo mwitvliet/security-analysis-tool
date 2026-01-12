@@ -82,7 +82,7 @@ variable "job_timezone_id" {
   description = "Time zone ID for job schedules"
   default     = "America/New_York"
   validation {
-    condition     = can(regex("^([A-Za-z]+(/[A-Za-z0-9_+\\-]+)+|UTC)$", var.timezone_id))
+    condition     = can(regex("^([A-Za-z]+(/[A-Za-z0-9_+\\-]+)+|UTC)$", var.job_timezone_id))
     error_message = "Must be a valid IANA time zone ID (e.g. America/New_York, Etc/UTC) or UTC."
   }
 }
